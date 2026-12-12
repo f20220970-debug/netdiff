@@ -47,7 +47,8 @@ class Netlist:
 
 def _canon_token(t: str) -> str:
     n = number(t)
-    return repr(n) if n is not None else t.lower()
+    # 12 significant digits: 180n and 0.18u differ in the last float bit.
+    return f"{n:.12g}" if n is not None else t.lower()
 
 
 def parse(text: str) -> Netlist:
